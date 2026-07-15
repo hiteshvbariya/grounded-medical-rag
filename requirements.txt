@@ -1,0 +1,28 @@
+# Core
+streamlit
+pyyaml
+
+# PDF parsing
+docling
+pymupdf
+
+# Embeddings / reranking
+# torch/torchvision are NOT listed here on purpose — install them separately
+# first, pinned to this server's CUDA 12.8 driver (see README Setup section).
+# A plain `pip install torch` here pulls a cu13x build the driver can't use,
+# and torch.cuda.is_available() silently returns False.
+sentence-transformers
+transformers
+FlagEmbedding
+
+# Keyword retrieval
+rank_bm25
+
+# Vector DB
+qdrant-client
+
+# Generation (via Ollama)
+ollama
+
+# Medical NER (optional, MVP-deferred)
+# scispacy

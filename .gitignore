@@ -1,0 +1,25 @@
+# Python
+venv/
+venv
+__pycache__/
+*.pyc
+
+# Data & models (never commit PDFs, patient docs, or downloaded weights)
+data/raw_pdfs/*
+data/processed/*
+!data/raw_pdfs/.gitkeep
+!data/processed/.gitkeep
+models/
+*.gguf
+*.safetensors
+
+# Vector DB / caches
+qdrant_storage/
+.cache/
+
+# Env / secrets
+.env
+
+# OS / editor
+.DS_Store
+.vscode/
