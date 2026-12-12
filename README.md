@@ -231,13 +231,30 @@ ollama pull qwen3-embedding:8b
 
 Requires [Ollama](https://ollama.com) installed separately. See [`RUNNING.md`](./RUNNING.md) for choosing GPUs (`JUDGE_DEVICE`, `RERANKER_DEVICE`) and running on a shared server.
 
+## Reproducing the evaluation
+
+The 21 test questions in `eval/test_questions.jsonl` are written against the official **Eliquis (apixaban) product information** PDF published by the European Medicines Agency ([EMA product page](https://www.ema.europa.eu/en/medicines/human/EPAR/eliquis)). Expected source pages refer to the page numbers printed in that PDF.
+
+```bash
+# 1. Download the Eliquis EPAR product information PDF from the EMA page into data/raw_pdfs/
+#    (saved here as eliquis-epar-product-information_Leaflet.pdf)
+
+# 2. Parse, chunk and index it
+./venv/bin/python ingestion/parse_pdf.py data/raw_pdfs/eliquis-epar-product-information_Leaflet.pdf
+./venv/bin/python ingestion/chunker.py  data/processed/eliquis-epar-product-information_Leaflet.json
+./venv/bin/python ingestion/indexer.py  data/processed/eliquis-epar-product-information_Leaflet_chunks.json
+
+# 3. Run the evaluation
+./venv/bin/python eval/run_evaluation.py
+```
+
+Notes:
+- The evaluation harness does not scope retrieval to one document, so index **only** the Eliquis leaflet before running it. Delete `qdrant_storage/` and `data/processed/` to start clean.
+- EMA updates product information over time. If the PDF has been revised since August 2026, page numbers and wording may differ slightly from the reported run.
+
 ## Data and ethics
 
 Only publicly available official patient information leaflets are used: Eliquis (apixaban) for evaluation and paracetamol for document-scoping tests. No patient records or personal health data are used, and no conversation data persists beyond a browser session. This is a research prototype for information support. **It is not a diagnostic tool or a substitute for medical advice**, and it has not been tested with patients.
-
-## License
-
-The code is released under the [MIT License](./LICENSE): you are free to use, modify and share it with attribution. The project is a research prototype, not a medical device, and must not be used as a substitute for professional medical advice.
 
 ## Author
 
