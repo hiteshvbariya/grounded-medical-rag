@@ -80,7 +80,7 @@ flowchart TD
 
 ### Post-generation safeguards
 - **Two-signal citation attribution.** Each uncited but citable sentence is scored against every retrieved chunk by MiniCheck. A score ≥ 0.5 attaches that chunk's page. Below that, a lexical-overlap check runs: ≥ 0.6 keeps the claim uncited, and anything lower removes it. The backstop can only cite pages it actually retrieved, which is why Citation Precision is 1.000 by construction. Markdown table rows are excluded so citations don't break column structure.
-- **Faithfulness checking.** Each answer is split into atomic claims, and each claim is scored by MiniCheck-FT5 (temperature 0, for reproducibility), with the same lexical-overlap fallback. This runs live and is shown to the user as a **grounding indicator**. The evaluation harness reuses the live result, so the online and offline numbers can't drift apart.
+- **Faithfulness checking.** qwen2.5:7b splits each answer into atomic claims (at temperature 0, for reproducibility), and MiniCheck-FT5 scores each claim against the retrieved context, with the same lexical-overlap fallback. This runs live and is shown to the user as a **grounding indicator**. The evaluation harness reuses the live result, so the online and offline numbers can't drift apart.
 - **Document-scoped retrieval.** Every chunk carries a `document_id`, and both searches filter on it *before* ranking. A second leaflet (e.g. paracetamol) can't leak into answers about the first. This is a patient-safety issue: two medicines can have conflicting dosing information.
 - **Fixed boundary statement.** It is appended in code to every non-refusal answer: *"This information is from the document only and is not a substitute for medical advice…"*
 
@@ -198,6 +198,7 @@ eval/
   retrieval_ablation.py          BM25 / dense / hybrid x reranking ablation
   readability.py                 SMOG / Flesch-Kincaid for plain-language mode
   results/                       scoring sheets and summaries (final run: 20260831_124142), ablation and readability results
+tests/                           unit tests (no GPU, models or Qdrant needed)
 RUNNING.md                       running the app and evaluation, GPU selection via environment variables
 ```
 
@@ -251,6 +252,15 @@ The 21 test questions in `eval/test_questions.jsonl` are written against the off
 Notes:
 - The evaluation harness does not scope retrieval to one document, so index **only** the Eliquis leaflet before running it. Delete `qdrant_storage/` and `data/processed/` to start clean.
 - EMA updates product information over time. If the PDF has been revised since August 2026, page numbers and wording may differ slightly from the reported run.
+
+## Running the tests
+
+The unit tests cover fusion, chunking, citation and refusal handling, table repair, dosage locking, the citation backstop, context deduplication and the evaluation metrics. Models and Qdrant are replaced with stand-ins, so the tests run in under a second without a GPU:
+
+```bash
+./venv/bin/pip install pytest
+./venv/bin/python -m pytest
+```
 
 ## Data and ethics
 
