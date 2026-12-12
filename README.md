@@ -256,6 +256,10 @@ Notes:
 
 Only publicly available official patient information leaflets are used: Eliquis (apixaban) for evaluation and paracetamol for document-scoping tests. No patient records or personal health data are used, and no conversation data persists beyond a browser session. This is a research prototype for information support. **It is not a diagnostic tool or a substitute for medical advice**, and it has not been tested with patients.
 
+## License
+
+The code is released under the [MIT License](./LICENSE): you are free to use, modify and share it with attribution. The project is a research prototype, not a medical device, and must not be used as a substitute for professional medical advice.
+
 ## Author
 
 **Hitesh Bariya**: MSc Computer Science, University of Bath · [LinkedIn](https://www.linkedin.com/in/hitesh-v-bariya) · hiteshvbariya@gmail.com
