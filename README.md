@@ -197,8 +197,7 @@ eval/
   run_evaluation.py, metrics.py  evaluation harness (Recall@k, citation, faithfulness, abstention, correctness)
   retrieval_ablation.py          BM25 / dense / hybrid x reranking ablation
   readability.py                 SMOG / Flesch-Kincaid for plain-language mode
-  results/                       timestamped logs, scoring sheets and summaries (final run: 20260831_124142)
-docs/                            full project summary and cookbook (Markdown + PDF)
+  results/                       scoring sheets and summaries (final run: 20260831_124142), ablation and readability results
 RUNNING.md                       running the app and the evaluation on the GPU server
 ```
 
@@ -230,7 +229,7 @@ ollama pull qwen3-embedding:8b
 python3 eval/run_evaluation.py
 ```
 
-Requires [Ollama](https://ollama.com) installed separately. See [`RUNNING.md`](./RUNNING.md) for GPU selection (`JUDGE_DEVICE`, `RERANKER_DEVICE`) and for running under tmux on a shared server. Full technical documentation is in [`docs/PROJECT_SUMMARY.md`](./docs/PROJECT_SUMMARY.md) and [`docs/PROJECT_COOKBOOK.md`](./docs/PROJECT_COOKBOOK.md).
+Requires [Ollama](https://ollama.com) installed separately. See [`RUNNING.md`](./RUNNING.md) for GPU selection (`JUDGE_DEVICE`, `RERANKER_DEVICE`) and for running under tmux on a shared server.
 
 ## Data and ethics
 
