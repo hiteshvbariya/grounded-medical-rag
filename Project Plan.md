@@ -277,14 +277,21 @@ medical-rag/
 - [x] Project structure scaffolded (ingestion/, retrieval/, generation/,
       eval/, data/, app.py stub, CLAUDE.md)
 - [x] Python venv created, dependencies installing (see requirements.txt)
-- [ ] Ollama installed, generation model pulled (see Generation section
-      for current model choice — check before assuming Qwen 2.5 7B)
-- [ ] Qwen3-Embedding-8B downloaded/quantized and loading correctly
-- [ ] Ingestion pipeline
-- [ ] Retrieval pipeline
-- [ ] Generation + citation
-- [ ] Streamlit UI (upload PDF, ask question, show answer + citations)
-- [ ] Manual test pass
+- [x] Ollama installed, generation model pulled (qwen2.5:7b for generation,
+      qwen3-embedding:8b for embeddings)
+- [x] Qwen3-Embedding-8B downloaded and loading correctly
+- [x] Ingestion pipeline (Docling parse + PyMuPDF page recovery, parent/child
+      chunking)
+- [x] Retrieval pipeline (dense + BM25 + RRF fusion + cross-encoder rerank)
+- [x] Generation + citation (grounded answers, refusal, boundary disclaimer,
+      dosage-exactness — both known bugs fixed and verified)
+- [x] Streamlit UI (chat interface, streaming, source excerpts, on-demand
+      plain-language pass)
+- [x] Automated evaluation harness (retrieval/citation/faithfulness/abstention
+      metrics against 21-question test set) — final clean run 2026-08-03
+- [ ] Manual Completeness/Clarity scoring pass on eval/results/*_scoring.csv
+- [ ] Git push to remote (local commit 8215e90 not yet pushed)
+- [ ] Dissertation write-up (Results, Discussion, Limitations, Conclusion)
 
 When starting a new session, check this status list and continue from the
 first unchecked item unless told otherwise.

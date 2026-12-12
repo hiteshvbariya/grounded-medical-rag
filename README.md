@@ -2,7 +2,7 @@
 
 **Designing and Evaluating a Grounded LLM Assistant for Complex PDF Documents: Supporting User Understanding with Faithful, Complete, and Trustworthy Answers**
 
-MSc Computer Science dissertation · University of Bath · 2026 · Supervisor: Dr Harish Tayyar Madabushi · Ethics@Bath project ID 17840
+MSc Computer Science R&D dissertation (CM52066) · University of Bath · 2026 · Supervisor: Dr Harish Tayyar Madabushi · Industry collaboration: Luto.co.uk · Ethics@Bath project ID 17840
 
 A fully local retrieval-augmented chatbot that answers questions about a complex medical PDF (an official patient information leaflet) **only from the document's own text**. It cites the printed page for every claim and refuses when the document doesn't contain the answer. It runs entirely offline, with zero external API calls, on a shared 8× NVIDIA RTX A5000 GPU research server.
 
@@ -54,7 +54,7 @@ flowchart TD
         A[PDF upload] --> B[Docling layout-aware parsing<br/>headings · text · lists · tables]
         B --> C[PyMuPDF printed-page-number recovery]
         C --> D[Section grouping + parent/child chunking<br/>parents 700–1,200 tok · children 150–300 tok<br/>tables never split]
-        D --> E[Embed child chunks → Qdrant<br/>tagged with document_id]
+        D --> E[Embed child chunks with qwen3-embedding:8b → Qdrant<br/>tagged with document_id]
         D --> F[Document gist from opening sections]
     end
     subgraph Answering
@@ -164,6 +164,7 @@ MediChat is roughly 10× faster. This pipeline trades speed for its extra stages
 | Layer | Tool |
 |---|---|
 | PDF parsing | Docling (layout-aware), PyMuPDF (page recovery) |
+| Embeddings | `qwen3-embedding:8b` via Ollama (4096-dim) |
 | Vector store | Qdrant (local, payload filtering by `document_id`) |
 | Keyword search | BM25 |
 | Fusion | Reciprocal Rank Fusion (custom) |
@@ -176,12 +177,32 @@ MediChat is roughly 10× faster. This pipeline trades speed for its extra stages
 ## Repository structure
 
 ```
-ingestion/    parse PDFs, recover printed page numbers, parent/child chunking, indexing
-retrieval/    dense + BM25 retrieval, RRF fusion, cross-encoder reranking, document scoping
-generation/   system prompt, grounded generation, citation attribution, MiniCheck judge
-app.py        Streamlit UI
-eval/         21-question test set, evaluation harness, logs and scoring sheets
+app.py                           Streamlit UI (upload, chat, grounding indicator, cited excerpts, plain-language mode)
+ingestion/
+  parse_pdf.py                   Docling parsing + PyMuPDF printed-page recovery
+  chunker.py                     section grouping, parent/child chunking (tables never split)
+  indexer.py                     qwen3-embedding:8b embeddings -> Qdrant, parent lookup
+retrieval/
+  dense_retriever.py             dense search, filtered by document_id
+  bm25_retriever.py              BM25 search, filtered by document_id
+  fusion.py                      Reciprocal Rank Fusion
+  hybrid_pipeline.py             dense + BM25 -> RRF
+  reranker.py                    BGE-reranker-v2-m3 cross-encoder
+generation/
+  prompt_templates.py            system prompt, refusal message, dosage placeholder locking
+  generate_answer.py             context assembly, generation, citation attribution, faithfulness, table repair
+  judge.py                       MiniCheck-FT5 faithfulness judge
+eval/
+  test_questions.jsonl           21 labelled questions across 6 difficulty categories
+  run_evaluation.py, metrics.py  evaluation harness (Recall@k, citation, faithfulness, abstention, correctness)
+  retrieval_ablation.py          BM25 / dense / hybrid x reranking ablation
+  readability.py                 SMOG / Flesch-Kincaid for plain-language mode
+  results/                       timestamped logs, scoring sheets and summaries (final run: 20260831_124142)
+docs/                            full project summary and cookbook (Markdown + PDF)
+RUNNING.md                       running the app and the evaluation on the GPU server
 ```
+
+Source PDFs, processed chunks and the Qdrant store are gitignored. Put leaflet PDFs in `data/raw_pdfs/` and index them, or upload them through the app.
 
 ## Setup
 
@@ -198,11 +219,18 @@ python3 -m venv venv
 # 3. Check the GPU is visible
 ./venv/bin/python -c "import torch; print(torch.cuda.is_available(), torch.cuda.device_count())"
 
-# 4. Local LLM serving
+# 4. Local models via Ollama
 ollama pull qwen2.5:7b
+ollama pull qwen3-embedding:8b
+
+# 5. Run the app
+./venv/bin/streamlit run app.py --server.port 8501
+
+# 6. Reproduce the evaluation (writes to eval/results/)
+python3 eval/run_evaluation.py
 ```
 
-Requires [Ollama](https://ollama.com) installed separately.
+Requires [Ollama](https://ollama.com) installed separately. See [`RUNNING.md`](./RUNNING.md) for GPU selection (`JUDGE_DEVICE`, `RERANKER_DEVICE`) and for running under tmux on a shared server. Full technical documentation is in [`docs/PROJECT_SUMMARY.md`](./docs/PROJECT_SUMMARY.md) and [`docs/PROJECT_COOKBOOK.md`](./docs/PROJECT_COOKBOOK.md).
 
 ## Data and ethics
 

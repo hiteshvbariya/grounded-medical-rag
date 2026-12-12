@@ -1,0 +1,162 @@
+[
+  {
+    "question_id": "Q01",
+    "question": "What is the recommended dose for a child weighing 9 to less than 12 kg during the first week of treatment?",
+    "pass1_smog": 7.793537801064561,
+    "pass2_smog": 7.793537801064561,
+    "smog_delta": 0.0,
+    "pass1_flesch_kincaid": 4.433333333333334,
+    "pass2_flesch_kincaid": 4.433333333333334,
+    "flesch_kincaid_delta": 0.0
+  },
+  {
+    "question_id": "Q02",
+    "question": "What is apixaban and what does it do?",
+    "pass1_smog": 13.023866798666859,
+    "pass2_smog": 11.20814326018867,
+    "smog_delta": -1.8157235384781885,
+    "pass1_flesch_kincaid": 11.07263157894737,
+    "pass2_flesch_kincaid": 8.898947368421055,
+    "flesch_kincaid_delta": -2.1736842105263143
+  },
+  {
+    "question_id": "Q03",
+    "question": "Who should not take Eliquis?",
+    "pass1_smog": 13.81666964889586,
+    "pass2_smog": 12.745084868956482,
+    "smog_delta": -1.0715847799393785,
+    "pass1_flesch_kincaid": 12.545719424460433,
+    "pass2_flesch_kincaid": 11.506197183098593,
+    "flesch_kincaid_delta": -1.0395222413618406
+  },
+  {
+    "question_id": "Q06",
+    "question": "What should you do with Eliquis after its expiry date?",
+    "pass1_smog": 12.457975602129121,
+    "pass2_smog": 11.20814326018867,
+    "smog_delta": -1.2498323419404507,
+    "pass1_flesch_kincaid": 10.153636363636362,
+    "pass2_flesch_kincaid": 9.080909090909092,
+    "flesch_kincaid_delta": -1.0727272727272705
+  },
+  {
+    "question_id": "Q07",
+    "question": "How much apixaban does each Eliquis 5 mg tablet contain?",
+    "pass1_smog": 8.841846274778883,
+    "pass2_smog": 8.841846274778883,
+    "smog_delta": 0.0,
+    "pass1_flesch_kincaid": 4.964444444444446,
+    "pass2_flesch_kincaid": 4.964444444444446,
+    "flesch_kincaid_delta": 0.0
+  },
+  {
+    "question_id": "Q08",
+    "question": "How does apixaban work to prevent blood clots?",
+    "pass1_smog": 11.20814326018867,
+    "pass2_smog": 8.841846274778883,
+    "smog_delta": -2.3662969854097877,
+    "pass1_flesch_kincaid": 7.96844827586207,
+    "pass2_flesch_kincaid": 5.600000000000001,
+    "flesch_kincaid_delta": -2.368448275862068
+  },
+  {
+    "question_id": "Q09",
+    "question": "What does it mean if a patient has 'hepatic coagulopathy' as mentioned in this leaflet?",
+    "pass1_smog": 12.602617957971052,
+    "pass2_smog": 11.20814326018867,
+    "smog_delta": -1.3944746977823819,
+    "pass1_flesch_kincaid": 10.154090909090915,
+    "pass2_flesch_kincaid": 8.362500000000004,
+    "flesch_kincaid_delta": -1.7915909090909103
+  },
+  {
+    "question_id": "Q10",
+    "question": "What precautions apply to elderly patients or those with low body weight taking Eliquis?",
+    "pass1_smog": 13.023866798666859,
+    "pass2_smog": 9.725611199111238,
+    "smog_delta": -3.2982555995556204,
+    "pass1_flesch_kincaid": 11.790700854700855,
+    "pass2_flesch_kincaid": 8.853512396694217,
+    "flesch_kincaid_delta": -2.937188458006638
+  },
+  {
+    "question_id": "Q11",
+    "question": "What should be considered before giving Eliquis to a pregnant adolescent?",
+    "pass1_smog": 12.815532586354998,
+    "pass2_smog": 11.765960540728905,
+    "smog_delta": -1.0495720456260926,
+    "pass1_flesch_kincaid": 10.162662213740461,
+    "pass2_flesch_kincaid": 8.345844155844159,
+    "flesch_kincaid_delta": -1.8168180578963025
+  },
+  {
+    "question_id": "Q12",
+    "question": "What is the maximum daily dose of Eliquis for a child during days 1 to 7 of treatment?",
+    "pass1_smog": 8.841846274778883,
+    "pass2_smog": 8.841846274778883,
+    "smog_delta": 0.0,
+    "pass1_flesch_kincaid": 18.450612244897957,
+    "pass2_flesch_kincaid": 18.287886597938144,
+    "flesch_kincaid_delta": -0.16272564695981373
+  },
+  {
+    "question_id": "Q13",
+    "question": "What is the dosing schedule for a child weighing 12 to less than 18 kg from day 8 of treatment onwards?",
+    "pass1_smog": 8.841846274778883,
+    "pass2_smog": 8.841846274778883,
+    "smog_delta": 0.0,
+    "pass1_flesch_kincaid": 9.62558823529412,
+    "pass2_flesch_kincaid": 10.017777777777777,
+    "flesch_kincaid_delta": 0.39218954248365634
+  },
+  {
+    "question_id": "Q14",
+    "question": "What happens if someone takes too much Eliquis?",
+    "pass1_smog": 12.457975602129121,
+    "pass2_smog": 9.725611199111238,
+    "smog_delta": -2.7323644030178826,
+    "pass1_flesch_kincaid": 9.170909090909088,
+    "pass2_flesch_kincaid": 6.446190476190477,
+    "flesch_kincaid_delta": -2.7247186147186113
+  },
+  {
+    "question_id": "Q15",
+    "question": "Can Eliquis be taken while breast-feeding?",
+    "pass1_smog": 10.290406445055957,
+    "pass2_smog": 9.725611199111238,
+    "smog_delta": -0.564795245944719,
+    "pass1_flesch_kincaid": 7.2114285714285735,
+    "pass2_flesch_kincaid": 5.991049382716049,
+    "flesch_kincaid_delta": -1.2203791887125242
+  },
+  {
+    "question_id": "Q19",
+    "question": "What should you tell your doctor before having surgery or a dental procedure while taking Eliquis?",
+    "pass1_smog": 11.855464076750408,
+    "pass2_smog": 11.855464076750408,
+    "smog_delta": 0.0,
+    "pass1_flesch_kincaid": 8.443396226415096,
+    "pass2_flesch_kincaid": 8.161568627450979,
+    "flesch_kincaid_delta": -0.28182759896411724
+  },
+  {
+    "question_id": "Q20",
+    "question": "Why might Eliquis tablets be a concern for a patient with lactose intolerance?",
+    "pass1_smog": 10.686352973137792,
+    "pass2_smog": 10.125756701596842,
+    "smog_delta": -0.56059627154095,
+    "pass1_flesch_kincaid": 10.562500000000004,
+    "pass2_flesch_kincaid": 9.445961538461543,
+    "flesch_kincaid_delta": -1.116538461538461
+  },
+  {
+    "question_id": "Q21",
+    "question": "Give me a full overview of Eliquis: what it is used for, who should not take it, how it is dosed for both adults and children (including the full pediatric dosing table), and how it should be stored.",
+    "pass1_smog": 12.68835289967788,
+    "pass2_smog": 10.355215969177355,
+    "smog_delta": -2.333136930500526,
+    "pass1_flesch_kincaid": 10.489554770318023,
+    "pass2_flesch_kincaid": 8.701309352517988,
+    "flesch_kincaid_delta": -1.7882454178000344
+  }
+]

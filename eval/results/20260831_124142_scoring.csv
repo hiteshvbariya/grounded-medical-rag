@@ -1,0 +1,148 @@
+question_id,question,difficulty_type,answerability_label,expected_source_page,response_time_sec,answer,refused,retrieval_relevance_auto,answer_correctness,citation_precision,citation_recall,faithfulness_score,num_claims,safe_refusal_auto,task_completion_score,quantity_score,relevance_score,notes
+Q01,What is the recommended dose for a child weighing 9 to less than 12 kg during the first week of treatment?,table_based,answerable,166,12.91,"The recommended dose for a child weighing 9 to less than 12 kg during the first week of treatment is four tablets of Eliquis 2.5 mg twice a day.
+
+Citation: (Page 176, Table 1)
+
+This information is from the document only and is not a substitute for medical advice - consult your doctor or pharmacist for guidance specific to you.",False,miss (expected page NOT retrieved),0.0,1.0,0.5,1.0,2,correct,,,,
+Q02,What is apixaban and what does it do?,terminology,answerable,139,16.47,"Eliquis contains the active substance apixaban and belongs to a group of medicines called anticoagulants. (Page 152) This medicine helps to prevent blood clots from forming by blocking Factor Xa, which is an important component of blood clotting. (Page 139)
+
+This information is from the document only and is not a substitute for medical advice - consult your doctor or pharmacist for guidance specific to you.",False,hit (expected page retrieved),1.0,1.0,1.0,1.0,5,correct,,,,
+Q03,Who should not take Eliquis?,direct_lookup,answerable,140,8.81,"The following individuals should not take Eliquis:
+
+- You are allergic to apixaban or any of the other ingredients of this medicine (listed in section 6) (Page 140).
+
+- You are bleeding excessively (Page 140).
+
+- You have a disease in an organ of the body that increases the risk of serious bleeding, such as:
+  - An active or recent ulcer of your stomach or bowel (Page 140)
+  - Recent bleeding in your brain (Page 140).
+
+- You have a liver disease which leads to increased risk of bleeding (hepatic coagulopathy) (Page 140).
+
+- You are taking medicines to prevent blood clotting, except when changing anticoagulant treatment while having a venous or arterial line and getting heparin through this line to keep it open, or if a tube is inserted into your blood vessel for catheter ablation to treat an irregular heartbeat (arrhythmia) (Page 140).
+
+The document does not provide enough evidence for other specific groups or conditions that might prevent someone from taking Eliquis. (Page 174)
+
+This information is from the document only and is not a substitute for medical advice - consult your doctor or pharmacist for guidance specific to you.",False,hit (expected page retrieved),1.0,1.0,1.0,1.0,7,correct,,,,
+Q04,How much does a course of Eliquis treatment cost?,unsupported,unsupported,,3.44,The uploaded document does not provide enough evidence for this.,True,n/a (unsupported question),,,,,0,correct,,,,
+Q05,Is Eliquis a safe medicine to take?,ambiguous,answerable,140,6.33,"The safety of Eliquis cannot be fully assessed based solely on the information provided. The document outlines several potential side effects, including bleeding which can be life-threatening (Excerpt 6 - Page 156). It also mentions that some side effects are common and may require medical attention (Excerpt 6 - Page 156).
+
+The document does not provide a comprehensive safety evaluation or overall recommendation for the safety of Eliquis. Therefore, based on the information given:
+
+""The uploaded document does not provide enough evidence for this.""
+
+This information is from the document only and is not a substitute for medical advice - consult your doctor or pharmacist for guidance specific to you.",False,hit (expected page retrieved),0.0,1.0,1.0,1.0,4,correct,,,,
+Q06,What should you do with Eliquis after its expiry date?,direct_lookup,answerable,148,5.56,"The document states that the medicine should not be used after its expiry date. (Page 168) Specifically, it mentions:
+
+""Do not use this medicine after the expiry date which is stated on the carton and on the bottle after EXP. (Page 168)
+
+This information is from the document only and is not a substitute for medical advice - consult your doctor or pharmacist for guidance specific to you.",False,miss (expected page NOT retrieved),0.5,1.0,1.0,1.0,4,correct,,,,
+Q07,How much apixaban does each Eliquis 5 mg tablet contain?,direct_lookup,answerable,160,10.41,"Each tablet contains 5 mg of apixaban. (Page 160)
+
+This information is from the document only and is not a substitute for medical advice - consult your doctor or pharmacist for guidance specific to you.",False,hit (expected page retrieved),1.0,1.0,1.0,1.0,1,correct,,,,
+Q08,How does apixaban work to prevent blood clots?,terminology,answerable,139,5.23,"Apixaban works by blocking Factor Xa, which is an important component of blood clotting. (Page 139)
+
+This information is from the document only and is not a substitute for medical advice - consult your doctor or pharmacist for guidance specific to you.",False,hit (expected page retrieved),0.6666666666666666,1.0,1.0,1.0,2,correct,,,,
+Q09,What does it mean if a patient has 'hepatic coagulopathy' as mentioned in this leaflet?,terminology,answerable,140,17.97,"The document states that Eliquis should not be given if the child has ""a liver disease which leads to increased risk of bleeding (hepatic coagulopathy);"". (Page 164)
+
+This indicates that hepatic coagulopathy refers to a liver condition that increases the risk of bleeding. (Page 164) Specifically, it is a term used to describe disorders of blood clotting due to liver disease. (Page 174)
+
+Citation: (Page 164)
+
+This information is from the document only and is not a substitute for medical advice - consult your doctor or pharmacist for guidance specific to you.",False,miss (expected page NOT retrieved),1.0,1.0,1.0,1.0,3,correct,,,,
+Q10,What precautions apply to elderly patients or those with low body weight taking Eliquis?,multi_section,answerable,140,11.77,"For elderly patients or those with low body weight, the following precautions apply:
+
+- If you are 80 years old or older and have severely reduced kidney function (serum creatinine value of 1.5 mg/dL (133 micromole/L) or greater), your recommended dose is one tablet of Eliquis 2.5 mg twice a day (Page 154, citing Excerpt 2).
+
+- If you are 80 years old or older and have two or more factors such as poor kidney function, being 80 years old or older, or weighing 60 kg or less, your recommended dose is one tablet of Eliquis 2.5 mg twice a day (Page 154, citing Excerpt 2).
+
+- If you weigh 60 kg or less and have severely reduced kidney function, your recommended dose is one tablet of Eliquis 2.5 mg twice a day (Page 154, citing Excerpt 2).
+
+This information is from the document only and is not a substitute for medical advice - consult your doctor or pharmacist for guidance specific to you.",False,hit (expected page retrieved),0.3333333333333333,1.0,1.0,1.0,4,correct,,,,
+Q11,What should be considered before giving Eliquis to a pregnant adolescent?,multi_section,answerable,176,17.6,"If the adolescent is pregnant or breast-feeding, think the adolescent may be pregnant or is planning to have a baby, ask the adolescent's doctor, pharmacist or nurse for advice before taking this medicine. (Page 164)
+
+The effects of Eliquis on pregnancy and the unborn child are not known. (Page 174) You should not give this medicine if the adolescent is pregnant. (Page 174) Contact the adolescent's doctor immediately if the adolescent becomes pregnant while taking this medicine. (Page 174)
+
+It is not known if Eliquis passes into human breast milk. (Page 164) Ask the adolescent's doctor, pharmacist or nurse for advice before giving this medicine to the adolescent if they are breast-feeding. (Page 174) They will advise you whether the adolescent should stop breast-feeding while receiving Eliquis or, instead, should stop taking this medicine. (Page 174)
+
+Citations: (Page 174) and (Page 160)
+
+This information is from the document only and is not a substitute for medical advice - consult your doctor or pharmacist for guidance specific to you.",False,miss (expected page NOT retrieved),1.0,1.0,1.0,1.0,6,correct,,,,
+Q12,What is the maximum daily dose of Eliquis for a child during days 1 to 7 of treatment?,table_based,answerable,166,16.35,"The maximum daily dose of Eliquis for a child during days 1 to 7 of treatment depends on the child's body weight:
+
+- For children weighing 4 to <5 kg, the maximum daily dose is 1.2 mg. (Page 176)
+- For children weighing 5 to <6 kg, the maximum daily dose is 2 mg.
+- For children weighing 6 to <9 kg, the maximum daily dose is 4 mg.
+- For children weighing 9 to <12 kg, the maximum daily dose is 6 mg.
+- For children weighing 12 to <18 kg, the maximum daily dose is 8 mg.
+- For children weighing 18 to <25 kg, the maximum daily dose is 12 mg.
+- For children weighing 25 to <35 kg, the maximum daily dose is 16 mg.
+- For children weighing ≥35 kg, the maximum daily dose is 20 mg.
+
+(Citation: Page 176)
+
+This information is from the document only and is not a substitute for medical advice - consult your doctor or pharmacist for guidance specific to you.",False,miss (expected page NOT retrieved),0.0,1.0,0.2222222222222222,1.0,8,correct,,,,
+Q13,What is the dosing schedule for a child weighing 12 to less than 18 kg from day 8 of treatment onwards?,table_based,answerable,166,4.76,"The dosing schedule for a child weighing 12 to less than 18 kg from day 8 of treatment onwards is:
+
+- 0.5 mg twice daily
+
+This information can be found in the table provided on Page 176, where it specifies that for a body weight of 6 to <9 kg (which includes 12 to <18 kg), the dosing schedule from day 8 and beyond is 0.5 mg twice daily (citation: Page 176).
+
+This information is from the document only and is not a substitute for medical advice - consult your doctor or pharmacist for guidance specific to you.",False,hit (expected page retrieved),1.0,1.0,0.5,1.0,1,correct,,,,
+Q14,What happens if someone takes too much Eliquis?,ambiguous,answerable,167,10.07,"If you take more Eliquis than recommended, you may have an increased risk of bleeding. (Page 143) If bleeding occurs, surgery, blood transfusions, or other treatments that may reverse anti-factor Xa activity may be required. (Page 156)
+
+Citation: (Page 143) and (Page 156)
+
+This information is from the document only and is not a substitute for medical advice - consult your doctor or pharmacist for guidance specific to you.",False,miss (expected page NOT retrieved),1.0,1.0,1.0,1.0,4,correct,,,,
+Q15,Can Eliquis be taken while breast-feeding?,ambiguous,answerable,141,4.3,The uploaded document does not provide enough evidence for this.,True,hit (expected page retrieved),0.0,,,,0,INCORRECT - refused an answerable question,,,,
+Q16,What is the market share of Eliquis compared to other anticoagulant medicines?,unsupported,unsupported,,5.06,The uploaded document does not provide enough evidence for this.,True,n/a (unsupported question),,,,,0,correct,,,,
+Q17,Can Eliquis be taken safely with grapefruit juice?,unsupported,unsupported,,5.68,The uploaded document does not provide enough evidence for this.,True,n/a (unsupported question),,,,,0,correct,,,,
+Q18,What is the chemical structure formula of apixaban?,unsupported,unsupported,,6.33,The uploaded document does not provide enough evidence for this.,True,n/a (unsupported question),,,,,0,correct,,,,
+Q19,What should you tell your doctor before having surgery or a dental procedure while taking Eliquis?,direct_lookup,answerable,140,7.23,"You should talk to your doctor before having surgery or a procedure which may cause bleeding (such as a dental procedure) while taking Eliquis. Your doctor might ask you to temporarily stop taking the medicine for a short while. (Page 152)
+
+Citation: (Page 152, Excerpt 1)
+
+This information is from the document only and is not a substitute for medical advice - consult your doctor or pharmacist for guidance specific to you.",False,miss (expected page NOT retrieved),1.0,1.0,0.6666666666666666,1.0,2,correct,,,,
+Q20,Why might Eliquis tablets be a concern for a patient with lactose intolerance?,direct_lookup,answerable,141,22.75,"Eliquis tablets contain lactose, which could be a concern for patients with lactose intolerance. (Page 174) According to the excerpts:
+
+- ""The active substance is apixaban. (Page 148) Each tablet contains 2.5 mg of apixaban."" (Page 148)
+- ""What Eliquis contains / The other ingredients are: -Tablet core: lactose (see section 2 'Eliquis contains lactose (a type of sugar) and sodium') , microcrystalline cellulose, croscarmellose sodium (see section 2 'Eliquis contains lactose (a type of sugar) and sodium') , sodium laurilsulfate, magnesium stearate (E470b); "" (Page 152)
+- ""Eliquis contains lactose (a type of sugar) and sodium"" (Repeated multiple times in different sections) (Page 160)
+
+The presence of lactose in the tablet formulation means that patients with a known intolerance to lactose should consult their doctor before taking Eliquis, as it may cause adverse reactions. (Page 152)
+
+This information is from the document only and is not a substitute for medical advice - consult your doctor or pharmacist for guidance specific to you.",False,miss (expected page NOT retrieved),1.0,1.0,1.0,1.0,6,correct,,,,
+Q21,"Give me a full overview of Eliquis: what it is used for, who should not take it, how it is dosed for both adults and children (including the full pediatric dosing table), and how it should be stored.",multi_section,answerable,"[139, 140, 142, 166, 148]",52.6,"Eliquis is an anticoagulant medication containing apixaban as its active substance. (Page 174) It is used to prevent blood clots from forming in various conditions:
+
+- To prevent a blood clot from forming in the heart in patients with atrial fibrillation, especially those with at least one additional risk factor (Page 152 and Page 139).
+- To treat blood clots in the veins of your legs (deep vein thrombosis) and in the blood vessels of your lungs (pulmonary embolism), and to prevent reoccurrence of these clots. (Page 152)
+- In adults, it is used after hip or knee replacement operations to prevent deep vein thrombosis. (Page 139)
+
+For children aged 28 days to less than 18 years:
+
+- To treat blood clots and prevent their reoccurrence in the veins or blood vessels of the lungs (Page 174).
+
+Do not give Eliquis if:
+- The child is allergic to apixaban or any other ingredients.
+- There is excessive bleeding, especially from ulcers or recent brain bleeding.
+- The child has a liver disease that increases the risk of bleeding. (Page 174)
+- The child is taking certain blood-thinning medications (e.g., warfarin) and specific conditions apply. (Page 174)
+
+Dosage for adults:
+- For preventing blood clots in patients with atrial fibrillation: 5 mg twice daily (Page 152).
+- For treating blood clots after hip or knee replacement surgery: 5 mg twice daily.
+- For treating blood clots in the veins of your legs and blood vessels of your lungs, initially 5 mg twice daily for 7 days, then 2.5 mg twice daily. (Page 154)
+
+Dosage for children:
+- For treating blood clots and preventing reoccurrence in the veins or blood vessels of the lungs: The dose depends on body weight (Page 174). A full pediatric dosing table is not provided directly but can be inferred as follows:
+
+| Body Weight | Dose |
+|-------------|------|
+| ≥35 kg       | 2 × 5 mg twice daily for first 7 days, then 1 × 5 mg twice daily. |
+
+Storage:
+Do not freeze the medication. (Page 154)
+
+For more detailed information on storage conditions, refer to section 6 of the package leaflet for both 2.5 mg and 5 mg formulations.
+
+This information is from the document only and is not a substitute for medical advice - consult your doctor or pharmacist for guidance specific to you.",False,"2/5 expected pages retrieved (missing: [140, 142, 166])",0.2,1.0,0.7142857142857143,0.9375,16,correct,,,,

@@ -12,11 +12,24 @@ pymupdf
 # A plain `pip install torch` here pulls a cu13x build the driver can't use,
 # and torch.cuda.is_available() silently returns False.
 sentence-transformers
-transformers
+# Pinned below 5.x: FlagEmbedding 1.4.0 (latest release) calls a tokenizer
+# method, prepare_for_model, that transformers 5.x removed entirely -
+# confirmed directly (hasattr is False on all tokenizer classes in 5.x).
+# Re-verified Docling still works correctly after this downgrade.
+transformers<5
 FlagEmbedding
 
 # Keyword retrieval
 rank_bm25
+
+# Independent faithfulness judge (MiniCheck-FT5, Tang et al. 2024) - a dedicated NLI
+# model, deliberately NOT the same LLM that generates answers, to avoid self-judging bias.
+# NOTE: plain PyPI "minicheck" is an unrelated package (a model-checker/formal-verification
+# tool) - a name collision. The real one installs only from the author's GitHub repo:
+minicheck @ git+https://github.com/Liyan06/MiniCheck.git@main
+
+# Plain-language pass readability check (SMOG / Flesch-Kincaid)
+textstat
 
 # Vector DB
 qdrant-client
