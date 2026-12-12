@@ -8,7 +8,7 @@ pymupdf
 
 # Embeddings / reranking
 # torch/torchvision are NOT listed here on purpose — install them separately
-# first, pinned to this server's CUDA 12.8 driver (see README Setup section).
+# first, pinned to this server's CUDA 12.8 driver (see "Getting started" in the README).
 # A plain `pip install torch` here pulls a cu13x build the driver can't use,
 # and torch.cuda.is_available() silently returns False.
 sentence-transformers
