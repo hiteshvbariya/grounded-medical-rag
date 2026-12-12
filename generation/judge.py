@@ -1,16 +1,19 @@
 import os
 import sys
 
-os.environ.setdefault("NLTK_DATA", "/mnt/faster1/hvb40/nltk_data")
+# Optional: point NLTK at a custom data directory (e.g. a scratch disk on a shared server).
+if os.environ.get("JUDGE_NLTK_DATA"):
+    os.environ.setdefault("NLTK_DATA", os.environ["JUDGE_NLTK_DATA"])
 
 import transformers
 
 JUDGE_MODEL_NAME = "flan-t5-large"
-JUDGE_DEVICE = os.environ.get("JUDGE_DEVICE", "cuda:5")  # pinned to an idle GPU (checked via nvidia-smi)
-# Moved a few times as other users' jobs claimed earlier GPUs. Also: the eval harness and the
-# live app are separate processes, so pinning both to the same GPU doesn't share one loaded
-# model - each loads its own copy, which can fill the GPU if run at the same time.
-JUDGE_CACHE_DIR = "/mnt/faster1/hvb40/hf_cache/minicheck_ckpts"  # keep model weights off home quota
+# GPU for the judge; override with JUDGE_DEVICE (e.g. cuda:1) on a shared multi-GPU server.
+# The eval harness and the live app are separate processes and each loads its own copy,
+# so give them different GPUs if both run at once.
+JUDGE_DEVICE = os.environ.get("JUDGE_DEVICE", "cuda:0")
+# Where MiniCheck weights are cached; None uses the Hugging Face default cache.
+JUDGE_CACHE_DIR = os.environ.get("JUDGE_CACHE_DIR")
 
 _judge = None  # lazy-loaded once, reused across calls
 
@@ -54,7 +57,7 @@ def score_claims(claims: list[str], context_text: str) -> list[float]:
 
 if __name__ == "__main__":
     if len(sys.argv) != 3:
-        print('Usage: python faithfulness_judge.py "<context text>" "<claim text>"')
+        print('Usage: python generation/judge.py "<context text>" "<claim text>"')
         sys.exit(1)
 
     scores = score_claims([sys.argv[2]], sys.argv[1])

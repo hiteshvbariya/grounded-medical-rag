@@ -198,7 +198,7 @@ eval/
   retrieval_ablation.py          BM25 / dense / hybrid x reranking ablation
   readability.py                 SMOG / Flesch-Kincaid for plain-language mode
   results/                       scoring sheets and summaries (final run: 20260831_124142), ablation and readability results
-RUNNING.md                       running the app and the evaluation on the GPU server
+RUNNING.md                       running the app and evaluation, GPU selection via environment variables
 ```
 
 Source PDFs, processed chunks and the Qdrant store are gitignored. Put leaflet PDFs in `data/raw_pdfs/` and index them, or upload them through the app.
@@ -222,14 +222,14 @@ python3 -m venv venv
 ollama pull qwen2.5:7b
 ollama pull qwen3-embedding:8b
 
-# 5. Run the app
+# 5. Run the app (models default to cuda:0; see RUNNING.md)
 ./venv/bin/streamlit run app.py --server.port 8501
 
 # 6. Reproduce the evaluation (writes to eval/results/)
-python3 eval/run_evaluation.py
+./venv/bin/python eval/run_evaluation.py
 ```
 
-Requires [Ollama](https://ollama.com) installed separately. See [`RUNNING.md`](./RUNNING.md) for GPU selection (`JUDGE_DEVICE`, `RERANKER_DEVICE`) and for running under tmux on a shared server.
+Requires [Ollama](https://ollama.com) installed separately. See [`RUNNING.md`](./RUNNING.md) for choosing GPUs (`JUDGE_DEVICE`, `RERANKER_DEVICE`) and running on a shared server.
 
 ## Data and ethics
 

@@ -1,3 +1,4 @@
+import os
 import sys
 from pathlib import Path
 
@@ -8,9 +9,8 @@ from hybrid_pipeline import hybrid_search
 
 RERANKER_MODEL = "BAAI/bge-reranker-v2-m3"
 RERANKED_TOP_K = 10
-RERANKER_DEVICE = "cuda:5"  # pinned to an idle GPU (checked via nvidia-smi)
-# Moved a few times as other users' jobs claimed earlier GPUs, and once because the eval
-# harness and the live app both loaded their own copy of this model onto the same GPU at once.
+# GPU for the reranker; override with RERANKER_DEVICE (e.g. cuda:1) on a shared multi-GPU server.
+RERANKER_DEVICE = os.environ.get("RERANKER_DEVICE", "cuda:0")
 
 _reranker: FlagReranker | None = None  # lazy-loaded once, reused across calls
 

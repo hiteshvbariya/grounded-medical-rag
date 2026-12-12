@@ -1,131 +1,63 @@
-# Running the App Manually
+# Running the App
 
-Assumes setup from [`README.md`](./README.md) is already done (venv created,
-`requirements.txt` installed, Ollama installed).
+Assumes the setup in [`README.md`](./README.md) is done: virtual environment created, `requirements.txt` installed, and Ollama installed.
 
-## 1. Check GPU availability first
+## 1. Pick a GPU
 
-This is a shared 8-GPU server. Always check before starting anything:
+The faithfulness judge (MiniCheck) and the reranker (BGE) each load onto a GPU, `cuda:0` by default. On a shared multi-GPU machine, check which GPUs are idle first:
 
 ```bash
 nvidia-smi --query-gpu=index,memory.used,memory.free,utilization.gpu --format=csv
 ```
 
-Look for a GPU with low `memory.used` and low `utilization.gpu` — that's an
-idle one. The app currently pins two small models to specific GPUs:
+Then point the models at an idle GPU with environment variables:
 
-- `generation/judge.py` — `JUDGE_DEVICE` (defaults to `cuda:7`, override
-  with the `JUDGE_DEVICE` env var)
-- `retrieval/reranker.py` — `RERANKER_DEVICE` (hardcoded to `cuda:7`)
+| Variable | Default | Purpose |
+|---|---|---|
+| `JUDGE_DEVICE` | `cuda:0` | GPU for the MiniCheck faithfulness judge |
+| `RERANKER_DEVICE` | `cuda:0` | GPU for the BGE cross-encoder reranker |
+| `JUDGE_CACHE_DIR` | Hugging Face default | Where MiniCheck weights are cached (useful if your home directory has a quota) |
+| `JUDGE_NLTK_DATA` | NLTK default | Custom NLTK data directory |
 
-If GPU 7 is no longer idle when you check, edit those two files to point at
-whichever GPU actually is idle before starting the app — this has happened
-several times already (other users' jobs come and go).
+The generation and embedding models (`qwen2.5:7b`, `qwen3-embedding:8b`) run through Ollama, which picks its own GPU.
 
-The generation and embedding models (`qwen2.5:7b`, `qwen3-embedding:8b`) run
-through Ollama, which picks its own GPU — not controlled by the above.
-
-## 2. Make sure Ollama is running
+## 2. Start Ollama
 
 ```bash
-ps aux | grep "ollama serve" | grep -v grep
-```
-
-If nothing shows up, start it (in its own tmux session so it survives
-disconnects):
-
-```bash
-tmux new -s ollama-server
-ollama serve
-# Ctrl+B then D to detach
-```
-
-Confirm both models are pulled:
-
-```bash
-ollama list
-```
-
-Should show `qwen2.5:7b` and `qwen3-embedding:8b`. If either is missing:
-
-```bash
+ollama serve            # in its own terminal or tmux session
 ollama pull qwen2.5:7b
 ollama pull qwen3-embedding:8b
 ```
 
 ## 3. Start the Streamlit app
 
-Use tmux so it keeps running after you disconnect:
-
 ```bash
-tmux new -s streamlit-app
-cd /homes/hvb40/RAG
-./venv/bin/streamlit run app.py --server.port 8501
-# Ctrl+B then D to detach
+JUDGE_DEVICE=cuda:0 RERANKER_DEVICE=cuda:0 ./venv/bin/streamlit run app.py --server.port 8501
 ```
 
-If a session named `streamlit-app` already exists (e.g. from a previous
-run), reattach and restart it instead of creating a duplicate:
+Open `http://localhost:8501`. On a remote server, forward the port: VS Code Remote-SSH does this from its *Ports* tab, or run `ssh -L 8501:localhost:8501 <server>`.
+
+Use the **Upload a PDF** control in the sidebar to index a leaflet. The uploaded document becomes the active one, and retrieval is scoped to it, so documents never mix.
+
+For long sessions on a remote machine, run the app inside `tmux` so it survives disconnects.
+
+## Running the evaluation
+
+The evaluation runs all 21 test questions in `eval/test_questions.jsonl` and writes a timestamped JSON log, a scoring CSV and a Markdown summary to `eval/results/`:
 
 ```bash
-tmux attach -t streamlit-app
-# Ctrl+C to stop the old process, then:
-./venv/bin/streamlit run app.py --server.port 8501
-# Ctrl+B then D to detach again
+./venv/bin/python eval/run_evaluation.py
 ```
 
-## 4. Open the app
-
-- **From VS Code Remote-SSH**: open the *Ports* tab, find port `8501`, click
-  the globe icon next to it (or the `localhost:8501` link) — this tunnels
-  through your existing SSH connection, no extra setup needed.
-- **From a browser on the university network/VPN**: `http://138.38.108.97:8501`
-  directly (only reachable if you're on the campus network or VPN).
-
-A demo document (the Eliquis leaflet) is already indexed. To add another
-document, use the "Upload a PDF" control in the sidebar — this replaces
-which document is active, it doesn't mix the two.
-
-## 5. Stop the app
-
-Reattach to the tmux session and press `Ctrl+C`:
+Other scripts:
 
 ```bash
-tmux attach -t streamlit-app
-# Ctrl+C
+./venv/bin/python eval/retrieval_ablation.py   # BM25 / dense / hybrid x reranking Recall@k
+./venv/bin/python eval/readability.py          # SMOG / Flesch-Kincaid for plain-language mode
 ```
 
-## Running the evaluation harness
-
-Separate from the live app — runs all 21 test questions and writes results
-to `eval/results/`:
+If the evaluation and the live app run at the same time, give them different GPUs. Each process loads its own copy of the judge and reranker, so sharing one GPU can fill it:
 
 ```bash
-cd /homes/hvb40/RAG
-source venv/bin/activate
-python3 eval/run_evaluation.py
+JUDGE_DEVICE=cuda:1 RERANKER_DEVICE=cuda:1 ./venv/bin/python eval/run_evaluation.py
 ```
-
-Takes a few minutes. Prints a summary table at the end and saves a full
-JSON log, a scoring CSV (for the manual Task Completion/Quantity/Relevance
-columns), and a markdown summary — all timestamped in `eval/results/`.
-
-**If both the eval harness and the live app need to run at the same time**,
-point them at different GPUs — they're separate processes and each loads
-its own full copy of the judge/reranker models, so sharing one GPU between
-them can fill it up (this happened once already). The judge's device can
-be overridden per-run with an env var; the reranker's is hardcoded and
-needs a code edit:
-
-```bash
-# judge: override without editing code
-JUDGE_DEVICE=cuda:5 python3 eval/run_evaluation.py
-
-# reranker: no env var, edit RERANKER_DEVICE directly in
-# retrieval/reranker.py (only if the live app and eval run are landing on
-# the same GPU and actually causing a problem — check nvidia-smi first,
-# this is usually unnecessary)
-```
-
-(swap `cuda:5` for whatever's actually idle at the time — check `nvidia-smi`
-first)
