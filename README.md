@@ -28,6 +28,14 @@ Evaluated on 21 questions against the official **Eliquis (apixaban)** patient in
 
 Abstention confusion matrix: TP = 4, FP = 1, FN = 0, TN = 16. The system **never answered a question it should have refused**, which is the safety-critical direction. It cost one wrongly refused answerable question.
 
+## Screenshots
+
+| Grounded answer with page citations and a grounding check | Cited source excerpts, so every claim can be checked |
+|---|---|
+| ![Answer to "Who should not take Eliquis?" with page citations and a green grounding check](docs/images/answer-with-grounding-check.png) | ![Expanded source excerpt from page 140 of the leaflet](docs/images/source-excerpts.png) |
+| **Plain-language mode, with dosage figures and citations kept exact** | **Refusal when the leaflet has no answer** |
+| ![Plain-language rewrite of the same answer](docs/images/plain-language-mode.png) | ![The question about treatment cost is refused](docs/images/refusal.png) |
+
 ---
 
 ## Key findings
